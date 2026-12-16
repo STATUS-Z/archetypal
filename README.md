@@ -4,7 +4,7 @@
 
 **Same intelligence, different body.**
 
-*The learning harness half.*
+*The learning harness half — now building.*
 
 </div>
 
@@ -21,6 +21,27 @@ wrong, but because it was never separated from the thing it was attached to.
 Archetypal exists to make the separation explicit. It stores understanding **by shape** rather than by
 topic, so a pattern learned while reading a decompiler applies when reading a contract, and a pattern
 learned while reading a contract applies when reading a database schema.
+
+## Status
+
+Stage one is live in this repository:
+
+| Module | Role |
+|---|---|
+| `src/shapes.ts` | Shape kinds + structural fingerprints |
+| `src/store.ts` | Assert / link ledgers (fingerprint identity, provenance union) |
+| `src/retrieve.ts` | Shape-keyed retrieval (exact → kind → neighbor) |
+| `src/resume.ts` | Cross-controller summary → resume text (O(state), not O(transcript)) |
+
+Lineage and what transfers from the LearnHarness fork:
+**[docs/LINEAGE.md](docs/LINEAGE.md)** · fork [`STATUS-Z/learnharness`](https://github.com/STATUS-Z/learnharness)
+
+```bash
+npm install
+npm run build
+npm run smoke
+npm test
+```
 
 ## The claim
 
@@ -48,15 +69,6 @@ does not.
 
 Resumption is the one that matters economically. A transcript replay costs O(context) and grows without
 bound. A shape-keyed summary costs O(state) and does not.
-
-## What is not here
-
-This is a repository, not a release. There is no implementation yet — no store, no retrieval index, no
-resumption protocol. What exists is the claim and the shape of the thing that would satisfy it.
-
-That is deliberate for the same reason Hello World Tree starts with a vessel rather than data: the
-structure should be designed around the question, not around whatever a first implementation happened to
-produce.
 
 ## Relationship to Hello World Tree
 
