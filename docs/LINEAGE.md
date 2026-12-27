@@ -1,11 +1,9 @@
 # Lineage — LearnHarness → Archetypal
 
-Archetypal begins from the STATUS-Z fork of
-[LearnHarness](https://github.com/STATUS-Z/learnharness)
-(upstream [amosblomqvist/learnharness](https://github.com/amosblomqvist/learnharness)).
-The fork tracks upstream `main`. As of 2026-12-27 that tip is `b7b325f9`
-(LearnHarness 0.9.3). Archetypal keeps its own shape-keyed library; it does not
-absorb the LearnHarness app.
+Archetypal mutates [LearnHarness](https://github.com/amosblomqvist/learnharness).
+The current upstream tree is vendored at `vendor/learnharness`. As of 2026-12-27
+that tip is `b7b325f9` (LearnHarness 0.9.3). Archetypal keeps its own shape-keyed
+library; it does not absorb the LearnHarness app into `src/`.
 
 ## What transfers
 
@@ -28,12 +26,12 @@ Archetypal keeps that graph discipline and changes the key:
 - Learner mastery / grade semantics (LH already excludes these from the graph)
 - Prompt assets and teacher/prober agent loops
 
-Those stay in the LearnHarness fork. Archetypal is the portable half: shape-keyed
-memory that another body (agent, person, vessel) can resume without replaying a
-transcript.
+Those stay in the vendored LearnHarness tree. Archetypal is the portable half:
+shape-keyed memory that another body (agent, person, vessel) can resume without
+replaying a transcript.
 
 ## Attribution
 
-Concepts adapted under the LearnHarness AGPL-3.0 lineage for the fork at
-`STATUS-Z/learnharness`. Archetypal's own implementation in this repository is
-original TypeScript (MIT) and is not a copy of LearnHarness source files.
+Concepts adapted under the LearnHarness AGPL-3.0 lineage. The vendored tree keeps
+its upstream license. Archetypal's own implementation in `src/` is original
+TypeScript (MIT) and is not a copy of LearnHarness source files.

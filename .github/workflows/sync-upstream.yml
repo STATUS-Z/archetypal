@@ -1,0 +1,73 @@
+# Keep vendored LearnHarness current with amosblomqvist/learnharness.
+# Archetypal's shape-keyed library stays the mutation. Never push upstream.
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: "53 8 * * 0"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Fetch and report only; do not update or push
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Sync vendored LearnHarness
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          git remote add learnharness https://github.com/amosblomqvist/learnharness.git
+          git fetch learnharness main
+          echo "learnharness $(git rev-parse --short learnharness/main)"
+          if [ "$(git rev-parse HEAD:vendor/learnharness)" = "$(git rev-parse learnharness/main^{tree})" ]; then
+            echo "vendor/learnharness already matches learnharness/main"
+            exit 0
+          fi
+          if [ "${DRY_RUN}" = "true" ]; then
+            echo "dry run: subtree pull skipped"
+            exit 0
+          fi
+          git config user.name "STATUS-Z"
+          git config user.email "192288626+STATUS-Z@users.noreply.github.com"
+          git subtree pull --prefix vendor/learnharness learnharness main --squash -m "Update vendored LearnHarness to current main."
+          npm ci
+          npm test
+          npm run smoke
+          git push origin HEAD:main
+
+      - name: Open or update a conflict issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Upstream merge conflicts"
+          body="Scheduled sync of amosblomqvist/learnharness main into STATUS-Z/archetypal vendor/learnharness failed. Check the workflow run. History was not rewritten."
+          existing=$(gh issue list --search "$title in:title" --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

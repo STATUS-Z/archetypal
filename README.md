@@ -33,8 +33,8 @@ Stage one is live in this repository:
 | `src/retrieve.ts` | Shape-keyed retrieval (exact → kind → neighbor) |
 | `src/resume.ts` | Cross-controller summary → resume text (O(state), not O(transcript)) |
 
-Lineage and what transfers from the LearnHarness fork:
-**[docs/LINEAGE.md](docs/LINEAGE.md)** · fork [`STATUS-Z/learnharness`](https://github.com/STATUS-Z/learnharness)
+Lineage and what transfers from LearnHarness:
+**[docs/LINEAGE.md](docs/LINEAGE.md)** · upstream [`amosblomqvist/learnharness`](https://github.com/amosblomqvist/learnharness)
 
 ```bash
 npm install
