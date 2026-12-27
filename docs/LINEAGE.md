@@ -3,6 +3,9 @@
 Archetypal begins from the STATUS-Z fork of
 [LearnHarness](https://github.com/STATUS-Z/learnharness)
 (upstream [amosblomqvist/learnharness](https://github.com/amosblomqvist/learnharness)).
+The fork tracks upstream `main`. As of 2026-12-27 that tip is `b7b325f9`
+(LearnHarness 0.9.3). Archetypal keeps its own shape-keyed library; it does not
+absorb the LearnHarness app.
 
 ## What transfers
 

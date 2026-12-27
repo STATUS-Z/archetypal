@@ -1,0 +1,45 @@
+# Archetypal mutates LearnHarness concepts and keeps its own library.
+# This workflow checks that the LearnHarness fork is current with upstream
+# and that the archetypal mutation still builds and tests.
+name: Sync lineage
+
+on:
+  schedule:
+    - cron: "53 8 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build and test the mutation
+        run: |
+          npm ci
+          npm test
+          npm run smoke
+
+      - name: Check LearnHarness fork against upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone https://github.com/STATUS-Z/learnharness.git /tmp/lh-fork
+          git -C /tmp/lh-fork remote add upstream https://github.com/amosblomqvist/learnharness.git
+          git -C /tmp/lh-fork fetch upstream main
+          if ! git -C /tmp/lh-fork merge-base --is-ancestor upstream/main HEAD; then
+            echo "STATUS-Z/learnharness is behind amosblomqvist/learnharness"
+            exit 1
+          fi
