@@ -91,3 +91,11 @@ survives the artifact changing.
 <sub>**artifact in, proof out** — the other half is at **[helloworldtree](https://github.com/STATUS-Z/helloworldtree)**</sub>
 
 </div>
+
+## License
+
+Archetypal's own work is under the Na'at Keystone License in `LICENSE`, the same
+license used by [Digitalplanets/hos](https://github.com/Digitalplanets/hos).
+
+The vendored LearnHarness engine keeps the licenses LearnHarness ships. See
+`vendor/learnharness/LICENSE`, `licenses/`, and `NOTICE`.

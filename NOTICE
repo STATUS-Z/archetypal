@@ -1,0 +1,17 @@
+Archetypal license notice
+
+The project's own work is licensed under the Na'at Keystone License in LICENSE,
+the same license used by Digitalplanets/hos.
+
+Archetypal mutates LearnHarness by Eero Alvar aka amosblomqvist.
+The vendored LearnHarness engine lives in vendor/learnharness and keeps the
+licenses LearnHarness ships:
+
+- GNU Affero General Public License v3.0: vendor/learnharness/LICENSE
+  and licenses/learnharness-AGPL-3.0.txt
+- MIT, image processing: vendor/learnharness/src/agent/image-processing/LICENSE
+  and licenses/learnharness-image-processing-MIT.txt
+- MIT, flashcards FSRS subset: vendor/learnharness/plugins/flashcards/FSRS-LICENSE.txt
+  and licenses/learnharness-flashcards-FSRS-MIT.txt
+
+The vendored plugin LICENSE and THIRD-PARTY files stay inside vendor/learnharness.

@@ -33,5 +33,5 @@ replaying a transcript.
 ## Attribution
 
 Concepts adapted under the LearnHarness AGPL-3.0 lineage. The vendored tree keeps
-its upstream license. Archetypal's own implementation in `src/` is original
-TypeScript (MIT) and is not a copy of LearnHarness source files.
+the licenses LearnHarness ships, including AGPL-3.0 and the MIT notices listed in
+`NOTICE`. Archetypal's own work is under the Na'at Keystone License in `LICENSE`.
